@@ -37,7 +37,7 @@ mesh = SubResource("FloorMesh")
 shape = SubResource("FloorShape")
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
-position = Vector3(0, 1.1, 4)
+position = Vector3(0, 0.02, 4)
 
 [node name="RoomLabel" type="Label3D" parent="."]
 position = Vector3(0, 2.4, -5)
