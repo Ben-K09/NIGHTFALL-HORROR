@@ -2,9 +2,15 @@
 
 A first-person atmospheric horror game built with Godot 4 and GDScript.
 
-## Project status
+## Current milestone: Hospital blockout
 
-The repository starts with a clean, modular foundation. The first milestone is a small playable greybox: first-person movement, mouse look, interaction, flashlight, and a simple test room. Art assets and advanced effects will be added only after the core systems are stable.
+The first environment is an abandoned hospital reception and ward corridor. The current scene is a procedural greybox built from Godot primitives:
+- Reception counter and entrance threshold
+- Main corridor with ceiling and four low-intensity ceiling fixtures
+- Two patient rooms with simple bed and cabinet blockout props
+- Collision on all generated room geometry
+
+These are gameplay blockout meshes, not final art assets. The scene has not yet been validated in a local Godot runtime.
 
 ## Requirements
 
@@ -22,18 +28,16 @@ The repository starts with a clean, modular foundation. The first milestone is a
 
 - `scenes/`: reusable scene files
 - `scripts/player/`: first-person controller and camera
-- `scripts/interactions/`: interactable contract and raycast interaction
+- `scripts/levels/`: level construction
+- `scripts/interactions/`: interactable contract
 - `scripts/systems/`: shared game systems such as flashlight
 - `scripts/ui/`: HUD logic
 - `assets/`: imported models, textures, audio and fonts
-- `docs/`: project decisions and development notes
+- `docs/`: design decisions and development notes
 
 ## Development rules
 
 - Keep gameplay systems small and independent.
 - Use typed GDScript and clear node paths.
-- Avoid giant all-in-one scripts and unnecessary plugins.
 - Build and test one feature at a time.
-- Prefer baked or carefully budgeted lighting where appropriate; do not add expensive post-processing before profiling.
-
-See `docs/ARCHITECTURE.md` for the initial design.
+- Prefer baked or carefully budgeted lighting; profile before adding expensive effects.
