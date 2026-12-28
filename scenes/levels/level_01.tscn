@@ -1,0 +1,46 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+
+[sub_resource type="Environment" id="Environment_level"]
+background_mode = 1
+background_color = Color(0.008, 0.012, 0.018, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.16, 0.19, 0.22, 1)
+ambient_light_energy = 0.35
+tonemap_mode = 2
+
+[sub_resource type="BoxMesh" id="FloorMesh"]
+size = Vector3(24, 0.2, 24)
+
+[sub_resource type="BoxShape3D" id="FloorShape"]
+size = Vector3(24, 0.2, 24)
+
+[node name="Level01" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_level")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(0.55, 0.62, 0.72, 1)
+light_energy = 0.35
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.1, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("FloorMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector3(0, 1.1, 4)
+
+[node name="RoomLabel" type="Label3D" parent="."]
+position = Vector3(0, 2.4, -5)
+text = "NIGHTFALL / TEST ROOM"
+font_size = 32
+modulate = Color(0.72, 0.78, 0.82, 1)
