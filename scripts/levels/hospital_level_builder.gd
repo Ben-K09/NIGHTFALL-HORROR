@@ -2,8 +2,6 @@ extends Node3D
 ## Builds the first NIGHTFALL hospital greybox from reusable primitive pieces.
 ## Replace these blockout meshes with licensed art assets after gameplay is validated.
 
-const WALL := Vector3(0.22, 3.2, 0.22)
-const WALL_MAT := preload("res://")
 var wall_material: StandardMaterial3D
 var floor_material: StandardMaterial3D
 var trim_material: StandardMaterial3D
